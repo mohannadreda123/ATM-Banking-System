@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ATM_Banking_System")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c19e6c083f57254fb284e1825b73585ba9a6d837")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+015b74731a3093881e57dcd85ff2955c076fa062")]
 [assembly: System.Reflection.AssemblyProductAttribute("ATM_Banking_System")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ATM_Banking_System")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

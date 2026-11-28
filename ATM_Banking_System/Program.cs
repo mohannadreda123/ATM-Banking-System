@@ -42,28 +42,58 @@ namespace ATM_Banking_System
         static int Start()
         {
             Console.WriteLine("\n\t\t\t\t--------------- ATM Banking System 🏦 ---------------");
-            Console.WriteLine("1. Create Account\n2. Login\n0. Exit");
-            Console.Write("\nEnter : ");
-            bool check = int.TryParse(Console.ReadLine(), out int input);
+            int input = 0;
+            while (true)
+            {
+                Console.WriteLine("1. Create Account\n2. Login\n0. Exit");
+                Console.Write("\nEnter : ");
+                bool check = int.TryParse(Console.ReadLine(), out int choise);
+                if (!check || choise < 0 || choise > 2) Console.WriteLine("Enter Valid Choice!\n");
+                else
+                {
+                    input = choise;
+                    break;
+                }
+            }
             return input;
         }
         static int LoginUI()
         {
             Console.WriteLine("\n\t\t\t\t--------------- ATM Banking System 🏦 ---------------");
-            Console.WriteLine($"\nHello {user.Name} 👋");
+            Console.WriteLine($"\nHello, {user.Name} 👋");
             Console.Write("1. Check Balance\n2. Deposit Money\n3. Withdraw Money\n");
             Console.WriteLine("4. View Transaction History\n0. Exit");
-            Console.Write("\nEnter : ");
-            bool check = int.TryParse(Console.ReadLine(), out int input);
-            return input;
+            int choise = 0;
+            while (true)
+            {
+                Console.Write("\nEnter : ");
+                bool check = int.TryParse(Console.ReadLine(), out int input);
+                if (!check || input < 0 || input > 4) Console.WriteLine("Enter a Valid Choise\n");
+                else
+                {
+                    choise = input;
+                    break;
+                }
+            }
+            return choise;
         }
         static void CreateAccount()
         {
             int accountNumber = RandomNumberGenerator.GetInt32(1000);
             Console.Write("\nEnter Your Name : ");
             string name = Console.ReadLine();
-            Console.Write("Enter PIN : ");
-            bool check = int.TryParse(Console.ReadLine(), out int pin);
+            int pin = 0;
+            while (true)
+            {
+                Console.Write("Enter PIN : ");
+                bool check = int.TryParse(Console.ReadLine(), out int input);
+                if (!check || input < 1000 || input > 9999) Console.WriteLine("\nEnter a Valid 4-Digit PIN!");
+                else
+                {
+                    pin = input;
+                    break;
+                }
+            }
             Console.WriteLine("\nAccount Created Successfully ✅");
             Console.WriteLine($"Your Account Number => {accountNumber}");
             user.AccountNumber = accountNumber;
@@ -90,29 +120,53 @@ namespace ATM_Banking_System
         }
         static void Deposit()
         {
+            double amount = 0;
             DateTime date = DateTime.Now;
-            Console.Write("The Amount : ");
-            bool check = double.TryParse(Console.ReadLine(), out double amount);
-            if (amount > 0) user.Balance += amount;
+            while (true)
+            {
+                Console.Write("The Amount : ");
+                bool check = double.TryParse(Console.ReadLine(), out double deposite);
+                if (!check || deposite <= 0) Console.WriteLine("Enter a Valid Amount!\n");
+                else
+                {
+                    amount = deposite;
+                    break;
+                }
+            }
+            user.Balance += amount;
             trans.Dt = date;
             trans.Type = "Deposite";
             trans.Amount = amount;
             trans.ResultingBalance = user.Balance;
             user.history.Add(trans);
-            Console.WriteLine("Deposite Done Successfully");
+            Console.WriteLine("Deposite Done Successfully ✅");
         }
         static void Withdraw()
         {
-            DateTime date = DateTime.Now;
-            Console.Write("The Amount : ");
-            bool check = double.TryParse(Console.ReadLine(), out double amount);
-            if (amount > 0 && amount <= user.Balance) user.Balance -= amount;
-            trans.Dt = date;
-            trans.Type = "Withdraw";
-            trans.Amount = amount;
-            trans.ResultingBalance = user.Balance;
-            user.history.Add(trans);
-            Console.WriteLine("Withdraw Done Successfully");
+            if (user.Balance == 0) Console.WriteLine("There is Not Enough Balance for Withdrawal");
+            else
+            {
+                DateTime date = DateTime.Now;
+                double amount = 0;
+                while (true)
+                {
+                    Console.Write("The Amount : ");
+                    bool check = double.TryParse(Console.ReadLine(), out double withdraw);
+                    if (!check || withdraw <= 0 || withdraw > user.Balance) Console.WriteLine("Enter a Valid Amount\n");
+                    else
+                    {
+                        amount = withdraw;
+                        break;
+                    }
+                }
+                user.Balance -= amount;
+                trans.Dt = date;
+                trans.Type = "Withdraw";
+                trans.Amount = amount;
+                trans.ResultingBalance = user.Balance;
+                user.history.Add(trans);
+                Console.WriteLine("Withdraw Done Successfully");
+            }
         }
         static void ViewHistory()
         {
